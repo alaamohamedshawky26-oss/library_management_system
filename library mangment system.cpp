@@ -2,7 +2,7 @@
 #include <vector>
 #include <string>
 using namespace std;
-class Book
+class Books
 {
 
 protected:
@@ -11,7 +11,7 @@ protected:
     string author;
     string ISBN;
 public:
-    Book(string title,string author, string ISBN, double price)
+    Books(string title,string author, string ISBN, double price)
     {
         this->price = price;
         this->title=title;
@@ -33,16 +33,16 @@ public:
 
     virtual void displayinfo()=0;
     //******
-    virtual ~Book() = default;
+    virtual ~Books() = default;
 };
-class PhysicalBook : public Book
+class PhysicalBook : public Books
 {
 private:
     int copies;
     int pages;
     string shelf;
 public:
-    PhysicalBook(string t,string a, string I, double p,int pages, string s,int co):Book(t,a,I,p)
+    PhysicalBook(string t,string a, string I, double p,int pages, string s,int co):Books(t,a,I,p)
     {
         this->pages=pages;
         copies=co;
@@ -86,13 +86,13 @@ public:
     }
 
 };
-class E_Book : public Book
+class E_Book : public Books
 {
 private:
     double sizeOfMB;
     string FileFormat;
 public:
-    E_Book(string t,string a, string I,double p, double s,string F ):Book(t,a,I,p)
+    E_Book(string t,string a, string I,double p, double s,string F ):Books(t,a,I,p)
     {
         sizeOfMB = s;
         FileFormat = F;
@@ -108,13 +108,13 @@ public:
     }
 
 };
-class Audio_Book : public Book
+class Audio_Book : public Books
 {
 private:
     float duration;
     float size;
 public:
-    Audio_Book(string t, string a,string I, double p, float size, float duration) : Book(t,a,I,p)
+    Audio_Book(string t, string a,string I, double p, float size, float duration) : Books(t,a,I,p)
     {
         this->size = size;
         this-> duration = duration;
@@ -133,13 +133,13 @@ public:
 class library
 {
 private:
-    vector<Book*>books;
+    vector<Books*>books;
 public:
     int getNumberOfBooks()
     {
         return books.size();
     }
-    void addBook(Book* book)
+    void addBook(Books* book)
     {
         books.push_back(book);
     }
@@ -151,7 +151,7 @@ public:
             return;
         }
         cout<<"===========================\n";
-        for(Book*book:books)
+        for(Books*book:books)
         {
             book->displayinfo();
             cout<<"\n________________________\n";
@@ -167,7 +167,7 @@ public:
         }
 
         bool found = false;
-        for(Book* book:books)
+        for(Books* book:books)
         {
             if(book->getauthorName() == authorName)
             {
@@ -182,9 +182,9 @@ public:
             cout<<"there is not books for this author\n";
         }
     }
-    Book* SearchBytitle(string titleOfBook)
+    Books* SearchBytitle(string titleOfBook)
     {
-        for(Book* book:books)
+        for(Books* book:books)
         {
             if(book->getTitleOfBook() == titleOfBook)
             {
@@ -196,7 +196,7 @@ public:
     }
     bool isTitleBookExists(string title)
     {
-        for(Book* book:books)
+        for(Books* book:books)
         {
             if(book->getTitleOfBook() == title)
             {
@@ -209,20 +209,20 @@ public:
     //*****
     virtual ~library()
     {
-        for(Book*book : books)
+        for(Books*book : books)
         {
             delete book;
         }
     }
 
 };
-class User
+class Users
 {
 private:
     string username;
     string userpass;
 public:
-    User(string username, string userpass)
+    Users(string username, string userpass)
     {
         this->username = username;
         this->userpass = userpass;
@@ -235,15 +235,15 @@ public:
     {
         return userpass;
     }
-   virtual void Dashboard() = 0;
-   virtual ~User() = default;
+    void Dashboard() = 0
+    virtual ~Users() = default;
 };
-class Admin : public User
+class Admin : public Users
 {
 private:
     library &mylibrary;
 public:
-    Admin(string username, string userpass, library&mylib) : User(username,userpass) , mylibrary(mylib) {}
+    Admin(string username, string userpass) : Users(username,userpass) {}
 
     void Dashboard() override
     {
@@ -292,11 +292,10 @@ public:
                 cin >>shelf;
                 do
                 {
-                    cout<<"copies: ";
-                    cin>>copies;
-                    cout<<(copies <= 0 ? "invalid number please enter a positive number":"");
-                }
-                while(copies <= 0);
+                     cout<<"copies: ";
+                     cin>>copies;
+                     cout<<(copies <= 0 ? "invalid number please enter a positive number":"");
+                } while(copies <= 0);
                 mylibrary.addBook(new PhysicalBook(title,author,isbn,price,pages,shelf,copies));
                 cout <<"Book Added Successfully\n";
             }
@@ -374,7 +373,7 @@ public:
                 cout<<"create a password for this employee: ";
                 cin>> employeepass;
                 bool usernameexist = false;
-                for(User* user:users)
+                for(Users* user:users)
                 {
                     if(user->getUsername() == employeename)
                     {
@@ -406,15 +405,15 @@ public:
     }
 
 };
-class Employee : public User
+class Employee : public Users
 {
 private:
     library &mylibrary;
 public:
-    Employee(string username, string userpass, library&mylib) : User(username,userpass) , mylibrary(mylib)
+    Employee(string username, string userpass) : Users(username,userpass)
     {}
 
-    void Dashboard() override
+     void Dashboard() override
     {
         int choice;
         do
@@ -456,13 +455,12 @@ public:
                 cin >>pages;
                 cout <<"shelf: ";
                 cin >>shelf;
-                do
+               do
                 {
-                    cout<<"copies: ";
-                    cin>>copies;
-                    cout<<(copies <= 0 ? "invalid number please enter a positive number":"");
-                }
-                while(copies <= 0);
+                     cout<<"copies: ";
+                     cin>>copies;
+                     cout<<(copies <= 0 ? "invalid number please enter a positive number":"");
+                } while(copies <= 0);
                 mylibrary.addBook(new PhysicalBook(title,author,isbn,price,pages,shelf,copies));
                 cout <<"Book Added Successfully\n";
             }
@@ -539,15 +537,15 @@ public:
     }
 
 };
-class Customer : public User
+class Customer : public Users
 {
 private:
     library &mylibrary;
 public:
-    Customer(string username, string userpass, library&mylib) : User(username,userpass) , mylibrary(mylib)
+    Customer(string username, string userpass) : Users(username,userpass)
     {}
 
-    void Dashboard() override
+     void Dashboard() override
     {
         int choice;
         do
@@ -596,6 +594,7 @@ public:
 class Sales
 {
 private:
+    //*****
     library &mylibrary;
     double totalRevenue;
     int totalSalesCount;
@@ -613,7 +612,7 @@ public:
         cout<<"Enter book title you search about it : ";
         cin.ignore();
         getline(cin,booktitle);
-        Book* book = mylibrary.SearchBytitle(booktitle);
+        Books* book = mylibrary.SearchBytitle(booktitle);
         if( book == nullptr)
         {
             cout<<"there is not book with this title\n";
@@ -730,7 +729,7 @@ public:
 class LibrarySystem
 {
 private:
-    vector<User*>users;
+    vector<Users*>users;
     library mylibrary;
     Sales sales;
 public:
@@ -763,7 +762,7 @@ public:
                 cout<<"Enter your user password: ";
                 cin>> userpass;
                 bool found = false;
-                for(User*user : users)
+                for(Users*user : users)
                 {
                     if(user->getUsername() == username && user->getUserpass()== userpass)
                     {
@@ -789,7 +788,7 @@ public:
                     cin>> username;
                     cout<<"Enter your user password: ";
                     cin>> userpass;
-                    for(User*user : users)
+                    for(Users*user : users)
                     {
                         if(user->getUsername() == username )
                         {
@@ -820,7 +819,7 @@ public:
     //*****
     virtual ~LibrarySystem()
     {
-        for(User*user : users)
+        for(Users*user : users)
         {
             delete user;
         }
@@ -833,7 +832,7 @@ int main()
     LibrarySystem system;
     while (true)
     {
-        User*currentUser = system.logindashbord();
+        Users*currentUser = system.logindashbord();
         if(currentUser == nullptr)
         {
             break;
