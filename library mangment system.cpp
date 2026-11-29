@@ -243,7 +243,7 @@ class Admin : public User
 private:
     library &mylibrary;
 public:
-    Admin(string username, string userpass) : User(username,userpass) {}
+    Admin(string username, string userpass, library&mylib) : User(username,userpass) , mylibrary(mylib) {}
 
     void Dashboard() override
     {
@@ -411,7 +411,7 @@ class Employee : public User
 private:
     library &mylibrary;
 public:
-    Employee(string username, string userpass) : User(username,userpass)
+    Employee(string username, string userpass, library&mylib) : User(username,userpass) , mylibrary(mylib)
     {}
 
     void Dashboard() override
@@ -544,7 +544,7 @@ class Customer : public User
 private:
     library &mylibrary;
 public:
-    Customer(string username, string userpass) : User(username,userpass)
+    Customer(string username, string userpass, library&mylib) : User(username,userpass) , mylibrary(mylib)
     {}
 
     void Dashboard() override
