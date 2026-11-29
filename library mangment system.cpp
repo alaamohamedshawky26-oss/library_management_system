@@ -235,8 +235,8 @@ public:
     {
         return userpass;
     }
-    void Dashboard() = 0
-                       virtual ~User() = default;
+   virtual void Dashboard() = 0;
+   virtual ~User() = default;
 };
 class Admin : public User
 {
